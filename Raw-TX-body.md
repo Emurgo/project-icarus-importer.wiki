@@ -13,7 +13,7 @@ After receiving the transaction importer decodes it, unwraps it from the contain
 
 ## Encode back
 
-It might be useful to convert a raw transaction into the Wrapped-BASE64 format again, in order, for example, to send it again, or in order to debug it with [Cardano-CLI](https://github.com/input-output-hk/cardano-cli).
+It might be useful to convert a raw transaction into the Wrapped-BASE64 format again, in order, for example, to debug it with [Cardano-CLI](https://github.com/input-output-hk/cardano-cli).
 
 This JS script might be used for this:
 ```
@@ -59,4 +59,4 @@ outputs(2):
 
 ![](https://i.imgur.com/7B8PRmw.png)
 
-Where the red cross means that Cardano-CLI does not have the local copy of the input, used in the transaction (because I have not synced the blockchain), and it cannot validate if it's right or not.
+Where the red cross means that witness-validation has failed for this transaction, but this is only because we just hacky appended a bunch of wrong hardcoded witnesses (signatures) to our raw unsigned tx, just in order to be able to use the CLI function.
