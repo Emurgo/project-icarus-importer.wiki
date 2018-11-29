@@ -17,10 +17,10 @@ It might be useful to convert a raw transaction into the Wrapped-BASE64 format a
 
 This JS script might be used for this:
 ```
+let rawTxFromDB = '...'; // replace ... with the unsigned hex tx body from DB
 hex = x => x.toString(16);
 pad = s => s.length % 2 === 0 ? s : '0' + s;
 cborArrayLen = len => len < 24 ? hex(128 + len) : hex(152 + (len > 255)) + pad(hex(len));
-let rawTxFromDB = '...';
 let taglen = (rawTxFromDB.match(/8200d8185824825820/g) || []).length;
 let tag =
   '8200d8185885825840c77dbb0f25b685ecb5b85b63f1ac9742e1f89a03a1156ccf98535e4501c2444e120230284871' +
